@@ -1,1 +1,4 @@
-# genricylce
+# DBMS project
+— Aditya
+— Shambhavi 
+— Pranjal 

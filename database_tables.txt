@@ -1,0 +1,15 @@
+users: id [PK], name, email, phone, role, language, currency, created_at
+addresses: id [PK], user_id [FK users.id], line1, city, pincode, is_default
+categories: id [PK], name
+medicines: id [PK], slug, name, generic_name, brand, description, price, stock, category_id [FK categories.id], image_url, created_at
+orders: id [PK], user_id [FK users.id], status, total_amount, created_at
+order_items: id [PK], order_id [FK orders.id], medicine_id [FK medicines.id], quantity, price
+transactions: id [PK], user_id [FK users.id], order_id [FK orders.id], type, amount, status, created_at
+reward_points: id [PK], user_id [FK users.id, UNIQUE], points_balance, updated_at
+doctors: id [PK], name, email, phone, specialty, license_no, experience_years, address, hospital, languages, password_hash, created_at
+appointments: id [PK], patient, purpose, appt_date, appt_time, status, created_at
+labs: id [PK], name, city, contact
+lab_tests: id [PK], name, category, price, lab_id [FK labs.id]
+lab_orders: id [PK], user_id [FK users.id], lab_test_id [FK lab_tests.id], scheduled_at, status
+recycle_requests: id [PK], facility_name, phone, address, city, pincode, status, created_at
+delivery_partners: id [PK], name, email, phone, vehicle, password_hash, created_at
